@@ -125,4 +125,5 @@ If you open `/weather` directly without choosing a city, the app sends you back 
 ## Author
 
 **Tangka Goswami Puja** · [@TangkaGoswamiPuja](https://github.com/TangkaGoswamiPuja)
+&&
 **Foujia Tarannum Protiva** .  (https://github.com/foujia00).
