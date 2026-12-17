@@ -7,7 +7,7 @@ const AdviceCard = ({ profession, tips }) => {
   return (
     <section className="glass rise p-6" style={{ "--d": "0.1s" }}>
       <h2 className="m-0 mb-3 flex items-center gap-2 text-lg font-bold">
-        <span>{p.emoji}</span> {t(advice.${p.id})}
+        <span>{p.emoji}</span> {t(`advice.${p.id}`)}
       </h2>
       <ul className="m-0 list-none space-y-2.5 p-0">
         {tips.map((key) => (
