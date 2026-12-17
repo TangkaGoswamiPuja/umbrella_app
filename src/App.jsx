@@ -1,45 +1,26 @@
-
-import './App.css'
-
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
-import Home from './assets/pages/Home';
-import Aboutus from './assets/pages/Aboutus';
-import Mainlayout from './layouts/Mainlayout';
-import Weather from './assets/pages/Weather';
+import Mainlayout from "./layouts/Mainlayout";
+import Home from "./pages/Home";
+import Weather from "./pages/Weather";
+import Guard from "./pages/Guard";
+import Aboutus from "./pages/Aboutus";
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: Mainlayout,
     children: [
-      {
-        index : true , 
-        element : <Home />
-      },{
-        path:"/weather",
-        element: <Weather />
-      }
-    ]
-  },
-  {
-    path: "/aboutus", 
-    Component: Mainlayout,
-    children: [
-      {
-        index : true , 
-    element: <Aboutus></Aboutus>
-      }
-    ]
+      { index: true, element: <Home /> },
+      { path: "weather", element: <Weather /> },
+      { path: "guard", element: <Guard /> },
+      { path: "aboutus", element: <Aboutus /> },
+    ],
   },
 ]);
-function Router() {
 
-  return (
-   <>
-  <RouterProvider router={router} />
-   </>
-  )
+function App() {
+  return <RouterProvider router={router} />;
 }
 
-export default Router
+export default App;

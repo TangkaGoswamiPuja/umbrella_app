@@ -17,6 +17,10 @@ Umbrella App lets you search any city and see its current weather. It also gives
 - Search any city in the world
 - Temperature, feels-like temperature, humidity and wind speed
 - A color theme and Lottie animation for each weather type, with a separate night look
+- Animated background that changes with the weather (rain, snow, stars, clouds, fog, lightning)
+- English and Bangla (বাংলা) language toggle, with Bangla digits
+- Light and dark mode toggle that remembers your choice
+- Daily Guard: waterlogging risk, advice by profession, and a weather & body diary
 - Smart suggestions based on the weather and the temperature
 - Change the location without going back to the home page
 - Loading animation while data is coming
@@ -72,15 +76,27 @@ Open the link shown in the terminal (usually `http://localhost:5173`).
 ```
 umbrella_app/
 ├── public/
+│   ├── favicon.svg
 │   └── animations/
-│       ├── weather/      # Lottie files for each weather type
-│       └── advice/       # Lottie files for each suggestion
+│       ├── weather/        # Lottie files for each weather type
+│       └── advice/         # Lottie files for each suggestion
 └── src/
-    ├── assets/pages/     # Home, Weather and About pages
-    ├── components/       # WeatherCard, FeelsLike, Recommendation, Stat, Loader, ...
-    ├── layouts/          # Shared layout
-    ├── services/         # Geocoding and weather API calls
-    └── utils/            # Theme colors and suggestion logic
+    ├── assets/images/      # Images used in the UI
+    ├── components/
+    │   ├── common/         # Loader, WeatherLottie, UmbrellaMascot, LocationSearch, LocationModal
+    │   ├── layout/         # Header, Footer, WeatherBackground, language and mode toggles
+    │   ├── weather/        # WeatherCard, FeelsLike, Recommendation, Stat
+    │   └── guard/          # Daily Guard cards, risk gauge, diary and header
+    ├── hooks/              # usePlace, useDailyGuard, useProfession, useDiary
+    ├── i18n/               # English and Bangla texts, language provider
+    ├── layouts/            # Mainlayout
+    ├── pages/              # Home, Weather, Guard, Aboutus
+    ├── scene/              # Which animated background is showing
+    ├── services/           # getGeolocation, getWeather, getDaily (API calls)
+    ├── theme/              # Light and dark mode provider
+    ├── utils/              # getTheme, getRecom, riskEngine, scenes, storage
+    ├── App.jsx             # Routes
+    └── main.jsx            # Entry point
 ```
 
 ## How It Works
@@ -94,6 +110,9 @@ If you open `/weather` directly without choosing a city, the app sends you back 
 
 ## Customization
 
+- **Text and translations:** edit `src/i18n/translations.js`. Every text has an English (`en`) and a Bangla (`bn`) version.
+- **Light and dark colors:** edit the variables at the top of `src/index.css`.
+- **Background scenes:** edit `src/utils/scenes.js`.
 - **Colors:** edit the matching weather type in `src/utils/getTheme.js`.
 - **Animations:** add or replace a Lottie `.json` file in `public/animations/weather/` or `public/animations/advice/`. Use the exact file name (for example `rain.json`). No code change is needed.
 

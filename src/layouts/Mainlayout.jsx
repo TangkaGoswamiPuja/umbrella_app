@@ -1,23 +1,21 @@
-import { Outlet } from 'react-router';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
+import { Outlet, useLocation } from "react-router";
+import Header from "../components/layout/Header";
+import Footer from "../components/layout/Footer";
+import WeatherBackground from "../components/layout/WeatherBackground";
 
 const Mainlayout = () => {
-    return (
-        <>
-            <div>
-<Header/>
-            </div>
-           <div className='min-h-screen flex justify-center items-center'>
-            <Outlet/>
-            </div>
-            
-              <div className='border-t-2 border-gray-300'>
-                  <Footer/> 
-              </div>
-            
-        </>
-    );
+  const { pathname } = useLocation();
+  return (
+    <div className="flex min-h-screen flex-col">
+      <WeatherBackground />
+      <Header />
+      {/* key: page bodlale notun page smooth-bhabe uthe ashe */}
+      <main key={pathname} className="w-full flex-1">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  );
 };
 
 export default Mainlayout;

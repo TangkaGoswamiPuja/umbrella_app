@@ -2,9 +2,28 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/assets/vite.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>umbrella-app</title>
+    <meta name="description" content="Umbrella App: live weather, waterlogging risk and daily advice for your work." />
+    <title>Umbrella</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- page dekhanor age saved light/dark mode ar bhasha set kore, jate chokh-dhaadhano flash na hoy -->
+    <script>
+      try {
+        var m = JSON.parse(localStorage.getItem("umbrella:mode"));
+        if (m !== "light" && m !== "dark") {
+          m = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = m;
+        document.documentElement.lang =
+          JSON.parse(localStorage.getItem("umbrella:lang")) === "bn" ? "bn" : "en";
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

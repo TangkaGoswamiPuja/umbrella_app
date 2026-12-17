@@ -212,6 +212,7 @@ export const getWeather = async (place) => {
     humidity: now.relative_humidity_2m,
     windSpeed: Math.round(now.wind_speed_10m),
     feelsLike: Math.round(now.apparent_temperature),
+    code: now.weather_code,
     condition: weather.condition,
     description: weather.description,
     conditionLabel: weather.label,
